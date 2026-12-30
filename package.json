@@ -1,0 +1,59 @@
+{
+  "name": "WinFix-Studio",
+  "version": "1.4.0",
+  "description": "WinFix Studio Pro",
+  "author": "Tech For Arab",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.0"
+  },
+  "devDependencies": {
+    "electron": "28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.techforarab.WinFixStudio",
+    "productName": "WinFixStudio",
+    "electronVersion": "28.3.3",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "louz87",
+        "repo": "WinFixStudio"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "Scripts",
+        "to": "Scripts",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "requestedExecutionLevel": "requireAdministrator",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WinFix Studio Pro"
+    }
+  }
+}
