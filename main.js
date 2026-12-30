@@ -209,8 +209,9 @@ ipcMain.handle('START_UPDATE_DOWNLOAD', async () => {
     await autoUpdater.downloadUpdate();
     return { ok: true };
   } catch (err) {
-    sendToRenderer('UPDATE_ERROR', err && err.message ? err.message : 'Download failed');
-    return { ok: false };
+    const message = err && err.message ? err.message : 'Download failed';
+    sendToRenderer('UPDATE_ERROR', message);
+    return { ok: false, error: message };
   }
 });
 
@@ -235,6 +236,14 @@ ipcMain.handle('VERIFY_LICENSE_KEY', async (event, licenseKey) => {
 });
 
 app.whenReady().then(() => {
+  if (app.isPackaged) {
+    autoUpdater.setFeedURL({
+      provider: 'github',
+      owner: 'louz87',
+      repo: 'WinFixStudio'
+    });
+  }
+
   createMainWindow();
 
   app.on('activate', () => {
@@ -245,3 +254,4 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
+```[cite: 8]
