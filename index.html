@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.4">
-    <title>WinFix Studio Pro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinFix Studio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -38,7 +38,11 @@
             gap: 12px;
         }
 
-        .header-brand { display: flex; align-items: center; gap: 12px; }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
         .brand-logo {
             width: 42px;
@@ -57,9 +61,11 @@
         .brand-text h1 {
             font-size: 19px;
             font-weight: 700;
+            letter-spacing: 0.5px;
             display: flex;
             align-items: center;
             gap: 6px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .brand-text h1 .ver-badge {
@@ -70,25 +76,29 @@
             border-radius: 4px;
         }
 
-        .brand-text p { font-size: 11px; opacity: 0.85; }
-        .header-center { -webkit-app-region: no-drag; display: flex; align-items: center; gap: 10px; }
+        .brand-text p {
+            font-size: 11px;
+            opacity: 0.85;
+        }
 
-        .license-pill, .update-pill {
+        .header-center { -webkit-app-region: no-drag; }
+
+        .license-pill {
             background: rgba(15, 23, 42, 0.4);
             border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 6px 14px;
+            padding: 6px 16px;
             border-radius: 20px;
             font-size: 12px;
             display: flex;
             align-items: center;
             gap: 8px;
             cursor: pointer;
+            transition: all 0.2s;
             white-space: nowrap;
-            color: #ffffff;
         }
 
-        .license-pill:hover, .update-pill:hover {
-            background: rgba(15, 23, 42, 0.65);
+        .license-pill:hover {
+            background: rgba(15, 23, 42, 0.6);
             border-color: rgba(255, 255, 255, 0.5);
         }
 
@@ -111,11 +121,30 @@
             outline: none;
         }
 
-        .lang-select option { background: #0f172a; color: #ffffff; }
-        .dev-badge { text-align: end; font-size: 12px; font-weight: 700; white-space: nowrap; }
-        .dev-badge span { display: block; font-size: 10px; font-weight: 400; opacity: 0.8; }
+        .lang-select option {
+            background: #0f172a;
+            color: #ffffff;
+        }
 
-        .app-body { display: flex; flex: 1; overflow: hidden; }
+        .dev-badge {
+            text-align: end;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .dev-badge span {
+            display: block;
+            font-size: 10px;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+
+        .app-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
 
         .sidebar {
             width: 122px;
@@ -126,6 +155,8 @@
             overflow-y: auto;
             flex-shrink: 0;
         }
+
+        .sidebar::-webkit-scrollbar { width: 0; }
 
         .nav-item {
             display: flex;
@@ -140,9 +171,27 @@
             text-align: center;
         }
 
-        .nav-item i { font-size: 18px; margin-bottom: 5px; }
-        .nav-item span { font-size: 11px; font-weight: 600; line-height: 1.2; }
-        .nav-item:hover { color: #ffffff; background: rgba(255, 255, 255, 0.05); }
+        .nav-item i {
+            font-size: 18px;
+            margin-bottom: 5px;
+            transition: transform 0.2s;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .nav-item:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item:hover i {
+            transform: translateY(-2px);
+        }
+
         .nav-item.active {
             color: #38bdf8;
             background: rgba(56, 189, 248, 0.15);
@@ -155,6 +204,7 @@
             display: flex;
             flex-direction: column;
             background: rgba(248, 250, 252, 0.95);
+            backdrop-filter: blur(15px);
             margin: 10px;
             border-radius: 12px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -175,8 +225,23 @@
             font-weight: 600;
         }
 
-        .content-area { flex: 1; padding: 18px; overflow-y: auto; }
-        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+        .content-area {
+            flex: 1;
+            padding: 18px;
+            overflow-y: auto;
+        }
+
+        .content-area::-webkit-scrollbar { width: 6px; }
+        .content-area::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+        }
 
         .tool-card {
             background: #ffffff;
@@ -188,6 +253,7 @@
             gap: 12px;
             cursor: pointer;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
             text-align: start;
         }
 
@@ -211,7 +277,58 @@
             flex-shrink: 0;
         }
 
-        .tool-card .title { font-size: 12px; font-weight: 600; color: #1e293b; line-height: 1.35; }
+        .tool-card .title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.35;
+        }
+
+        .progress-panel {
+            padding: 9px 16px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .progress-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #0369a1;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+            border-radius: 4px;
+            transition: width 0.25s ease;
+        }
+
+        .progress-fill.indeterminate {
+            width: 32%;
+            position: absolute;
+            animation: slideBar 1.2s infinite linear;
+        }
+
+        @keyframes slideBar {
+            0% { inset-inline-start: -32%; }
+            100% { inset-inline-start: 100%; }
+        }
 
         .app-footer {
             height: 38px;
@@ -250,17 +367,14 @@
             text-align: center;
         }
 
-        .modal-card i.main-icon { font-size: 40px; color: #0284c7; margin-bottom: 12px; }
-        .modal-card h3 { font-size: 18px; color: #0f172a; margin-bottom: 6px; }
-        .modal-card p { font-size: 12px; color: #64748b; margin-bottom: 14px; line-height: 1.4; }
-
-        .update-progress-text {
-            font-size: 12px;
-            font-weight: 700;
-            color: #0369a1;
-            min-height: 18px;
-            margin-top: 8px;
+        .modal-card i.main-icon {
+            font-size: 40px;
+            color: #0284c7;
+            margin-bottom: 12px;
         }
+
+        .modal-card h3 { font-size: 18px; color: #0f172a; margin-bottom: 6px; }
+        .modal-card p { font-size: 12px; color: #64748b; margin-bottom: 18px; line-height: 1.4; }
 
         .license-input {
             width: 100%;
@@ -287,6 +401,8 @@
         }
 
         .activate-btn.secondary { background: #64748b; }
+        .activate-btn.secondary:hover { background: #475569; }
+
         .status-msg { font-size: 12px; margin-top: 12px; font-weight: 600; display: none; }
         .status-msg.error { color: #dc2626; display: block; }
         .status-msg.success { color: #16a34a; display: block; }
@@ -310,7 +426,6 @@
             <i class="fa-solid fa-arrows-rotate main-icon" style="color: #38bdf8;"></i>
             <h3 id="updateTitle">يوجد تحديث جديد!</h3>
             <p id="updateText">يتوفر إصدار جديد من البرنامج. هل تريد التنزيل والتحديث الآن؟</p>
-            <div id="updateProgressText" class="update-progress-text"></div>
             <div style="display: flex; gap: 10px; margin-top: 15px;">
                 <button id="cancelUpdateBtn" class="activate-btn secondary" onclick="closeUpdateModal()">لاحقاً</button>
                 <button id="confirmUpdateBtn" class="activate-btn" onclick="confirmDownloadUpdate()">تحديث الآن</button>
@@ -322,7 +437,7 @@
         <div class="header-brand">
             <div class="brand-logo"><i class="fa-solid fa-screwdriver-wrench"></i></div>
             <div class="brand-text">
-                <h1>WinFix® Studio <span class="ver-badge" id="verBadge">الإصدار 1.4.0</span></h1>
+                <h1>WinFix® Studio <span class="ver-badge" id="verBadge">الإصدار 1.5.0</span></h1>
                 <p id="appSubtitle">مجموعة إصلاح وتحسين نظام ويندوز</p>
             </div>
         </div>
@@ -331,10 +446,6 @@
             <div class="license-pill" onclick="document.getElementById('activationModal').style.display='flex'">
                 <i class="fa-solid fa-user-check" style="color: #38bdf8;"></i>
                 <span id="licensePillText">الترخيص مفعّل (جهاز واحد)</span>
-            </div>
-            <div class="update-pill" onclick="checkUpdatesManual()">
-                <i class="fa-solid fa-cloud-arrow-down" style="color: #38bdf8;"></i>
-                <span id="updateCheckPillText">فحص التحديثات</span>
             </div>
         </div>
 
@@ -354,16 +465,36 @@
 
     <div class="app-body">
         <div class="sidebar">
-            <div class="nav-item active" data-cat="sys_repair" onclick="loadCategory('sys_repair', this)"><i class="fa-solid fa-broom" style="color: #38bdf8;"></i><span>النظام</span></div>
-            <div class="nav-item" data-cat="network" onclick="loadCategory('network', this)"><i class="fa-solid fa-network-wired" style="color: #f59e0b;"></i><span>الشبكة</span></div>
-            <div class="nav-item" data-cat="audio" onclick="loadCategory('audio', this)"><i class="fa-solid fa-volume-high" style="color: #10b981;"></i><span>الصوت</span></div>
-            <div class="nav-item" data-cat="printer" onclick="loadCategory('printer', this)"><i class="fa-solid fa-print" style="color: #ec4899;"></i><span>الطابعة</span></div>
-            <div class="nav-item" data-cat="win_update" onclick="loadCategory('win_update', this)"><i class="fa-solid fa-arrows-rotate" style="color: #a855f7;"></i><span>التحديثات</span></div>
-            <div class="nav-item" data-cat="gaming" onclick="loadCategory('gaming', this)"><i class="fa-solid fa-gamepad" style="color: #ef4444;"></i><span>الألعاب</span></div>
-            <div class="nav-item" data-cat="drivers" onclick="loadCategory('drivers', this)"><i class="fa-solid fa-microchip" style="color: #06b6d4;"></i><span>التعريفات</span></div>
-            <div class="nav-item" data-cat="security" onclick="loadCategory('security', this)"><i class="fa-solid fa-shield-halved" style="color: #84cc16;"></i><span>الحماية</span></div>
-            <div class="nav-item" data-cat="essential_apps" onclick="loadCategory('essential_apps', this)"><i class="fa-solid fa-box-archive" style="color: #3b82f6;"></i><span>البرامج</span></div>
-            <div class="nav-item" data-cat="suites" onclick="loadCategory('suites', this)"><i class="fa-solid fa-wand-magic-sparkles" style="color: #eab308;"></i><span>الحزم الآلية</span></div>
+            <div class="nav-item active" data-cat="sys_repair" onclick="loadCategory('sys_repair', this)">
+                <i class="fa-solid fa-broom" style="color: #38bdf8;"></i><span>النظام</span>
+            </div>
+            <div class="nav-item" data-cat="network" onclick="loadCategory('network', this)">
+                <i class="fa-solid fa-network-wired" style="color: #f59e0b;"></i><span>الشبكة</span>
+            </div>
+            <div class="nav-item" data-cat="audio" onclick="loadCategory('audio', this)">
+                <i class="fa-solid fa-volume-high" style="color: #10b981;"></i><span>الصوت</span>
+            </div>
+            <div class="nav-item" data-cat="printer" onclick="loadCategory('printer', this)">
+                <i class="fa-solid fa-print" style="color: #ec4899;"></i><span>الطابعة</span>
+            </div>
+            <div class="nav-item" data-cat="win_update" onclick="loadCategory('win_update', this)">
+                <i class="fa-solid fa-arrows-rotate" style="color: #a855f7;"></i><span>التحديثات</span>
+            </div>
+            <div class="nav-item" data-cat="gaming" onclick="loadCategory('gaming', this)">
+                <i class="fa-solid fa-gamepad" style="color: #ef4444;"></i><span>الألعاب</span>
+            </div>
+            <div class="nav-item" data-cat="drivers" onclick="loadCategory('drivers', this)">
+                <i class="fa-solid fa-microchip" style="color: #06b6d4;"></i><span>التعريفات</span>
+            </div>
+            <div class="nav-item" data-cat="security" onclick="loadCategory('security', this)">
+                <i class="fa-solid fa-shield-halved" style="color: #84cc16;"></i><span>الحماية</span>
+            </div>
+            <div class="nav-item" data-cat="essential_apps" onclick="loadCategory('essential_apps', this)">
+                <i class="fa-solid fa-box-archive" style="color: #3b82f6;"></i><span>البرامج</span>
+            </div>
+            <div class="nav-item" data-cat="suites" onclick="loadCategory('suites', this)">
+                <i class="fa-solid fa-wand-magic-sparkles" style="color: #eab308;"></i><span>الحزم الآلية</span>
+            </div>
         </div>
 
         <div class="workspace">
@@ -374,6 +505,16 @@
 
             <div class="content-area">
                 <div class="tools-grid" id="tools-container"></div>
+            </div>
+
+            <div class="progress-panel">
+                <div class="progress-meta">
+                    <span id="statusLabel">جاهز</span>
+                    <span id="percentLabel"></span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -389,13 +530,97 @@
 
     <script>
         const LOCALES = {
-            ar: { dir: 'rtl', ver: 'الإصدار 1.4', subtitle: 'مجموعة إصلاح وتحسين نظام ويندوز', license: 'الترخيص مفعّل (جهاز واحد)', checkUpdates: 'فحص التحديثات', official: 'الإصدار الرسمي', admin: 'صلاحيات المسؤول: نشطة', missing: 'تعذر العثور على ملف الأداة.', modalTitle: 'تفعيل ترخيص البرنامج', modalDesc: 'الرجاء إدخال مفتاح الترخيص الخاص بك من Gumroad لتفعيل البرنامج واستخدام كافة الميزات.', activateBtn: 'تفعيل الترخيص', verifying: 'جاري التحقق...', enterKey: 'الرجاء إدخال مفتاح الترخيص.', activated: 'تم التفعيل بنجاح!', updateTitle: 'يوجد تحديث جديد!', updateText: 'يتوفر إصدار جديد من البرنامج. هل تريد التنزيل والتحديث الآن؟', checkingUpdate: 'جاري التحقق من التحديثات...', latestVersion: 'أنت تستخدم أحدث إصدار.', downloadingUpdate: 'جاري تنزيل التحديث...', updateReady: 'اكتمل التنزيل. اضغط لإعادة التشغيل والتثبيت.', restartInstall: 'إعادة التشغيل والتثبيت', later: 'لاحقاً', updateNow: 'تحديث الآن', copyright: 'جميع الحقوق محفوظة © 2026 WinFix® Studio .', nav: { sys_repair: 'النظام', network: 'الشبكة', audio: 'الصوت', printer: 'الطابعة', win_update: 'التحديثات', gaming: 'الألعاب', drivers: 'التعريفات', security: 'الحماية', essential_apps: 'البرامج', suites: 'الحزم الآلية' }, titles: { sys_repair: 'إصلاح وصيانة النظام', network: 'أدوات الشبكة والإنترنت', audio: 'إصلاح وصيانة الصوت', printer: 'أدوات الطابعات وخدمة التخزين المؤقت', win_update: 'إصلاح تحديثات ويندوز وتطبيقات المتجر', gaming: 'تحسين الأداء والألعاب', drivers: 'إدارة تعريفات الأجهزة', security: 'الحماية وأمان النظام', essential_apps: 'البرامج الأساسية للكمبيوتر', suites: 'الحزم والأدوات الآلية المتكاملة' } },
-            en: { dir: 'ltr', ver: 'v1.4', subtitle: 'Windows Repair & Optimization Suite', license: 'License Active (1 Device)', checkUpdates: 'Check Updates', official: 'Official Release', admin: 'Admin Privileges: Active', missing: 'Script file not found.', modalTitle: 'Activate License', modalDesc: 'Enter your Gumroad license key to activate the app.', activateBtn: 'Activate License', verifying: 'Verifying...', enterKey: 'Please enter a license key.', activated: 'Activated successfully!', updateTitle: 'Update Available!', updateText: 'A new version is available. Download and install now?', checkingUpdate: 'Checking for updates...', latestVersion: 'You are on the latest version.', downloadingUpdate: 'Downloading update...', updateReady: 'Download complete. Restart to install.', restartInstall: 'Restart & Install', later: 'Later', updateNow: 'Update Now', copyright: 'All rights reserved © 2026 WinFix® Studio.', nav: { sys_repair: 'System', network: 'Network', audio: 'Audio', printer: 'Printer', win_update: 'Updates', gaming: 'Gaming', drivers: 'Drivers', security: 'Security', essential_apps: 'Apps', suites: 'Suites' }, titles: { sys_repair: 'System Repair & Maintenance', network: 'Network & Internet Tools', audio: 'Audio Fixes', printer: 'Printer & Spooler Tools', win_update: 'Windows Update & Store Fixes', gaming: 'Performance & Gaming', drivers: 'Driver Management', security: 'Security & Protection', essential_apps: 'Essential PC Apps', suites: 'Automated Suites' } },
-            fr: { dir: 'ltr', ver: 'v1.4', subtitle: 'Suite de réparation et d’optimisation Windows', license: 'Licence active (1 poste)', checkUpdates: 'Mises à jour', official: 'Édition officielle', admin: 'Droits admin : actifs', missing: 'Script introuvable.', modalTitle: 'Activer la licence', modalDesc: 'Saisissez votre clé Gumroad pour activer l’application.', activateBtn: 'Activer', verifying: 'Vérification...', enterKey: 'Veuillez saisir une clé.', activated: 'Activation réussie !', updateTitle: 'Mise à jour disponible', updateText: 'Une nouvelle version est disponible. Télécharger maintenant ?', checkingUpdate: 'Recherche de mises à jour...', latestVersion: 'Version à jour.', downloadingUpdate: 'Téléchargement...', updateReady: 'Prêt à installer.', restartInstall: 'Redémarrer et installer', later: 'Plus tard', updateNow: 'Mettre à jour', copyright: 'Tous droits réservés © 2026 WinFix® Studio.', nav: { sys_repair: 'Système', network: 'Réseau', audio: 'Audio', printer: 'Imprimante', win_update: 'Mises à jour', gaming: 'Jeux', drivers: 'Pilotes', security: 'Sécurité', essential_apps: 'Logiciels', suites: 'Suites' }, titles: { sys_repair: 'Réparation système', network: 'Outils réseau', audio: 'Correction audio', printer: 'Imprimante et spooler', win_update: 'Windows Update et Store', gaming: 'Jeux et performances', drivers: 'Gestion des pilotes', security: 'Sécurité', essential_apps: 'Logiciels essentiels', suites: 'Suites automatisées' } },
-            es: { dir: 'ltr', ver: 'v1.4', subtitle: 'Suite de reparación y optimización de Windows', license: 'Licencia activa (1 equipo)', checkUpdates: 'Buscar updates', official: 'Versión oficial', admin: 'Admin: activo', missing: 'Script no encontrado.', modalTitle: 'Activar licencia', modalDesc: 'Introduce tu clave de Gumroad para activar.', activateBtn: 'Activar', verifying: 'Verificando...', enterKey: 'Introduce una clave.', activated: '¡Activado!', updateTitle: 'Actualización disponible', updateText: 'Hay una nueva versión. ¿Descargar ahora?', checkingUpdate: 'Buscando actualizaciones...', latestVersion: 'Versión actualizada.', downloadingUpdate: 'Descargando...', updateReady: 'Listo para instalar.', restartInstall: 'Reiniciar e instalar', later: 'Más tarde', updateNow: 'Actualizar', copyright: 'Todos los derechos reservados © 2026 WinFix® Studio.', nav: { sys_repair: 'Sistema', network: 'Red', audio: 'Audio', printer: 'Impresora', win_update: 'Actualizaciones', gaming: 'Juegos', drivers: 'Drivers', security: 'Seguridad', essential_apps: 'Apps', suites: 'Suites' }, titles: { sys_repair: 'Reparación del sistema', network: 'Red e Internet', audio: 'Audio', printer: 'Impresoras', win_update: 'Windows Update', gaming: 'Juegos', drivers: 'Controladores', security: 'Seguridad', essential_apps: 'Apps esenciales', suites: 'Suites automáticas' } },
-            de: { dir: 'ltr', ver: 'v1.4', subtitle: 'Windows-Reparatur- und Optimierungspaket', license: 'Lizenz aktiv (1 Gerät)', checkUpdates: 'Updates prüfen', official: 'Offizielle Version', admin: 'Admin: aktiv', missing: 'Skript nicht gefunden.', modalTitle: 'Lizenz aktivieren', modalDesc: 'Gumroad-Lizenzschlüssel eingeben.', activateBtn: 'Aktivieren', verifying: 'Wird geprüft...', enterKey: 'Schlüssel eingeben.', activated: 'Aktiviert!', updateTitle: 'Update verfügbar', updateText: 'Neue Version verfügbar. Jetzt aktualisieren?', checkingUpdate: 'Suche nach Updates...', latestVersion: 'Aktuelle Version.', downloadingUpdate: 'Wird heruntergeladen...', updateReady: 'Bereit zur Installation.', restartInstall: 'Neustart & Installieren', later: 'Später', updateNow: 'Aktualisieren', copyright: 'Alle Rechte vorbehalten © 2026 WinFix® Studio.', nav: { sys_repair: 'System', network: 'Netzwerk', audio: 'Audio', printer: 'Drucker', win_update: 'Updates', gaming: 'Gaming', drivers: 'Treiber', security: 'Sicherheit', essential_apps: 'Apps', suites: 'Suiten' }, titles: { sys_repair: 'Systemreparatur', network: 'Netzwerk', audio: 'Audio', printer: 'Drucker', win_update: 'Windows Update', gaming: 'Gaming', drivers: 'Treiber', security: 'Sicherheit', essential_apps: 'Basis-Apps', suites: 'Auto-Suiten' } },
-            pt: { dir: 'ltr', ver: 'v1.4', subtitle: 'Pacote de reparo e otimização do Windows', license: 'Licença ativa (1 PC)', checkUpdates: 'Atualizações', official: 'Versão oficial', admin: 'Admin: ativo', missing: 'Script não encontrado.', modalTitle: 'Ativar licença', modalDesc: 'Insira sua chave Gumroad.', activateBtn: 'Ativar', verifying: 'Verificando...', enterKey: 'Insira uma chave.', activated: 'Ativado!', updateTitle: 'Atualização disponível', updateText: 'Nova versão disponível. Baixar agora?', checkingUpdate: 'Verificando atualizações...', latestVersion: 'Versão mais recente.', downloadingUpdate: 'Baixando...', updateReady: 'Pronto para instalar.', restartInstall: 'Reiniciar e instalar', later: 'Depois', updateNow: 'Atualizar', copyright: 'Todos os direitos reservados © 2026 WinFix® Studio.', nav: { sys_repair: 'Sistema', network: 'Rede', audio: 'Áudio', printer: 'Impressora', win_update: 'Updates', gaming: 'Jogos', drivers: 'Drivers', security: 'Segurança', essential_apps: 'Apps', suites: 'Suítes' }, titles: { sys_repair: 'Reparo do sistema', network: 'Rede', audio: 'Áudio', printer: 'Impressoras', win_update: 'Windows Update', gaming: 'Jogos', drivers: 'Drivers', security: 'Segurança', essential_apps: 'Apps essenciais', suites: 'Suítes auto' } },
-            tr: { dir: 'ltr', ver: 'v1.4', subtitle: 'Windows Onarım ve Optimizasyon Paketi', license: 'Lisans aktif (1 cihaz)', checkUpdates: 'Güncellemeler', official: 'Resmi sürüm', admin: 'Yönetici: aktif', missing: 'Betik bulunamadı.', modalTitle: 'Lisansı Etkinleştir', modalDesc: 'Gumroad lisans anahtarınızı girin.', activateBtn: 'Etkinleştir', verifying: 'Doğrulanıyor...', enterKey: 'Anahtar girin.', activated: 'Etkinleştirildi!', updateTitle: 'Güncelleme Mevcut', updateText: 'Yeni sürüm var. Şimdi indirilsin mi?', checkingUpdate: 'Güncellemeler kontrol ediliyor...', latestVersion: 'En son sürümü kullanıyorsunuz.', downloadingUpdate: 'İndiriliyor...', updateReady: 'Kuruluma hazır.', restartInstall: 'Yeniden Başlat ve Kur', later: 'Daha Sonra', updateNow: 'Güncelle', copyright: 'Tüm hakları saklıdır © 2026 WinFix® Studio.', nav: { sys_repair: 'Sistem', network: 'Ağ', audio: 'Ses', printer: 'Yazıcı', win_update: 'Güncelleme', gaming: 'Oyun', drivers: 'Sürücü', security: 'Güvenlik', essential_apps: 'Programlar', suites: 'Paketler' }, titles: { sys_repair: 'Sistem Onarımı', network: 'Ağ Araçları', audio: 'Ses Onarımı', printer: 'Yazıcı Araçları', win_update: 'Windows Update', gaming: 'Oyun Optimizasyonu', drivers: 'Sürücüler', security: 'Güvenlik', essential_apps: 'Temel Programlar', suites: 'Otomatik Paketler' } }
+            ar: {
+                dir: 'rtl', ver: 'الإصدار 1.5.0', subtitle: 'مجموعة إصلاح وتحسين نظام ويندوز',
+                license: 'الترخيص مفعّل (جهاز واحد)', official: 'الإصدار الرسمي', admin: 'صلاحيات المسؤول: نشطة',
+                ready: 'جاهز', running: 'جاري التنفيذ...', done: 'تمت العملية بنجاح!',
+                cancelled: 'تم إلغاء التشغيل من قبل المستخدم.', missing: 'تعذر العثور على ملف الأداة.',
+                modalTitle: 'تفعيل ترخيص البرنامج', modalDesc: 'الرجاء إدخال مفتاح الترخيص الخاص بك من Gumroad لتفعيل البرنامج واستخدام كافة الميزات.',
+                activateBtn: 'تفعيل الترخيص', verifying: 'جاري التحقق...', enterKey: 'الرجاء إدخال مفتاح الترخيص.',
+                activated: 'تم التفعيل بنجاح!', updateTitle: 'يوجد تحديث جديد!',
+                updateText: 'يتوفر إصدار جديد من البرنامج. هل تريد التنزيل والتحديث الآن؟',
+                later: 'لاحقاً', updateNow: 'تحديث الآن', copyright: 'جميع الحقوق محفوظة © 2026 WinFix® Studio .',
+                nav: { sys_repair: 'النظام', network: 'الشبكة', audio: 'الصوت', printer: 'الطابعة', win_update: 'التحديثات', gaming: 'الألعاب', drivers: 'التعريفات', security: 'الحماية', essential_apps: 'البرامج', suites: 'الحزم الآلية' },
+                titles: { sys_repair: 'إصلاح وصيانة النظام', network: 'أدوات الشبكة والإنترنت', audio: 'إصلاح وصيانة الصوت', printer: 'أدوات الطابعات وخدمة التخزين المؤقت', win_update: 'إصلاح تحديثات ويندوز وتطبيقات المتجر', gaming: 'تحسين الأداء والألعاب', drivers: 'إدارة تعريفات الأجهزة', security: 'الحماية وأمان النظام', essential_apps: 'البرامج الأساسية للكمبيوتر', suites: 'الحزم والأدوات الآلية المتكاملة' }
+            },
+            en: {
+                dir: 'ltr', ver: 'v1.0', subtitle: 'Windows Repair & Optimization Suite',
+                license: 'License Active (1 Device)', official: 'Official Release', admin: 'Admin Privileges: Active',
+                ready: 'Ready', running: 'Running...', done: 'Completed successfully!',
+                cancelled: 'Cancelled by user.', missing: 'Script file not found.',
+                modalTitle: 'Activate License', modalDesc: 'Enter your Gumroad license key to activate the app.',
+                activateBtn: 'Activate License', verifying: 'Verifying...', enterKey: 'Please enter a license key.',
+                activated: 'Activated successfully!', updateTitle: 'Update Available!',
+                updateText: 'A new version is available. Download and install now?',
+                later: 'Later', updateNow: 'Update Now', copyright: 'All rights reserved © 2026 WinFix® Studio.',
+                nav: { sys_repair: 'System', network: 'Network', audio: 'Audio', printer: 'Printer', win_update: 'Updates', gaming: 'Gaming', drivers: 'Drivers', security: 'Security', essential_apps: 'Apps', suites: 'Suites' },
+                titles: { sys_repair: 'System Repair & Maintenance', network: 'Network & Internet Tools', audio: 'Audio Fixes', printer: 'Printer & Spooler Tools', win_update: 'Windows Update & Store Fixes', gaming: 'Performance & Gaming', drivers: 'Driver Management', security: 'Security & Protection', essential_apps: 'Essential PC Apps', suites: 'Automated Suites' }
+            },
+            fr: {
+                dir: 'ltr', ver: 'v1.0', subtitle: 'Suite de réparation et d’optimisation Windows',
+                license: 'Licence active (1 poste)', official: 'Édition officielle', admin: 'Droits admin : actifs',
+                ready: 'Prêt', running: 'Exécution...', done: 'Opération réussie !',
+                cancelled: 'Annulé par l’utilisateur.', missing: 'Script introuvable.',
+                modalTitle: 'Activer la licence', modalDesc: 'Saisissez votre clé Gumroad pour activer l’application.',
+                activateBtn: 'Activer', verifying: 'Vérification...', enterKey: 'Veuillez saisir une clé.',
+                activated: 'Activation réussie !', updateTitle: 'Mise à jour disponible',
+                updateText: 'Une nouvelle version est disponible. Télécharger maintenant ?',
+                later: 'Plus tard', updateNow: 'Mettre à jour', copyright: 'Tous droits réservés © 2026 WinFix® Studio.',
+                nav: { sys_repair: 'Système', network: 'Réseau', audio: 'Audio', printer: 'Imprimante', win_update: 'Mises à jour', gaming: 'Jeux', drivers: 'Pilotes', security: 'Sécurité', essential_apps: 'Logiciels', suites: 'Suites' },
+                titles: { sys_repair: 'Réparation système', network: 'Outils réseau', audio: 'Correction audio', printer: 'Imprimante et spooler', win_update: 'Windows Update et Store', gaming: 'Jeux et performances', drivers: 'Gestion des pilotes', security: 'Sécurité', essential_apps: 'Logiciels essentiels', suites: 'Suites automatisées' }
+            },
+            es: {
+                dir: 'ltr', ver: 'v1.0', subtitle: 'Suite de reparación y optimización de Windows',
+                license: 'Licencia activa (1 equipo)', official: 'Versión oficial', admin: 'Admin: activo',
+                ready: 'Listo', running: 'Ejecutando...', done: '¡Completado con éxito!',
+                cancelled: 'Cancelado por el usuario.', missing: 'Script no encontrado.',
+                modalTitle: 'Activar licencia', modalDesc: 'Introduce tu clave de Gumroad para activar.',
+                activateBtn: 'Activar', verifying: 'Verificando...', enterKey: 'Introduce una clave.',
+                activated: '¡Activado!', updateTitle: 'Actualización disponible',
+                updateText: 'Hay una nueva versión. ¿Descargar ahora?',
+                later: 'Más tarde', updateNow: 'Actualizar', copyright: 'Todos los derechos reservados © 2026 WinFix® Studio.',
+                nav: { sys_repair: 'Sistema', network: 'Red', audio: 'Audio', printer: 'Impresora', win_update: 'Actualizaciones', gaming: 'Juegos', drivers: 'Drivers', security: 'Seguridad', essential_apps: 'Apps', suites: 'Suites' },
+                titles: { sys_repair: 'Reparación del sistema', network: 'Red e Internet', audio: 'Audio', printer: 'Impresoras', win_update: 'Windows Update', gaming: 'Juegos', drivers: 'Controladores', security: 'Seguridad', essential_apps: 'Apps esenciales', suites: 'Suites automáticas' }
+            },
+            de: {
+                dir: 'ltr', ver: 'v1.0', subtitle: 'Windows-Reparatur- und Optimierungspaket',
+                license: 'Lizenz aktiv (1 Gerät)', official: 'Offizielle Version', admin: 'Admin: aktiv',
+                ready: 'Bereit', running: 'Läuft...', done: 'Erfolgreich abgeschlossen!',
+                cancelled: 'Vom Benutzer abgebrochen.', missing: 'Skript nicht gefunden.',
+                modalTitle: 'Lizenz aktivieren', modalDesc: 'Gumroad-Lizenzschlüssel eingeben.',
+                activateBtn: 'Aktivieren', verifying: 'Wird geprüft...', enterKey: 'Schlüssel eingeben.',
+                activated: 'Aktiviert!', updateTitle: 'Update verfügbar',
+                updateText: 'Neue Version verfügbar. Jetzt aktualisieren?',
+                later: 'Später', updateNow: 'Aktualisieren', copyright: 'Alle Rechte vorbehalten © 2026 WinFix® Studio.',
+                nav: { sys_repair: 'System', network: 'Netzwerk', audio: 'Audio', printer: 'Drucker', win_update: 'Updates', gaming: 'Gaming', drivers: 'Treiber', security: 'Sicherheit', essential_apps: 'Apps', suites: 'Suiten' },
+                titles: { sys_repair: 'Systemreparatur', network: 'Netzwerk', audio: 'Audio', printer: 'Drucker', win_update: 'Windows Update', gaming: 'Gaming', drivers: 'Treiber', security: 'Sicherheit', essential_apps: 'Basis-Apps', suites: 'Auto-Suiten' }
+            },
+            pt: {
+                dir: 'ltr', ver: 'v1.0', subtitle: 'Pacote de reparo e otimização do Windows',
+                license: 'Licença ativa (1 PC)', official: 'Versão oficial', admin: 'Admin: ativo',
+                ready: 'Pronto', running: 'Executando...', done: 'Concluído com sucesso!',
+                cancelled: 'Cancelado pelo usuário.', missing: 'Script não encontrado.',
+                modalTitle: 'Ativar licença', modalDesc: 'Insira sua chave Gumroad.',
+                activateBtn: 'Ativar', verifying: 'Verificando...', enterKey: 'Insira uma chave.',
+                activated: 'Ativado!', updateTitle: 'Atualização disponível',
+                updateText: 'Nova versão disponível. Baixar agora?',
+                later: 'Depois', updateNow: 'Atualizar', copyright: 'Todos os direitos reservados © 2026 WinFix® Studio.',
+                nav: { sys_repair: 'Sistema', network: 'Rede', audio: 'Áudio', printer: 'Impressora', win_update: 'Updates', gaming: 'Jogos', drivers: 'Drivers', security: 'Segurança', essential_apps: 'Apps', suites: 'Suítes' },
+                titles: { sys_repair: 'Reparo do sistema', network: 'Rede', audio: 'Áudio', printer: 'Impressoras', win_update: 'Windows Update', gaming: 'Jogos', drivers: 'Drivers', security: 'Segurança', essential_apps: 'Apps essenciais', suites: 'Suítes auto' }
+            },
+            tr: {
+                dir: 'ltr', ver: 'v1.0', subtitle: 'Windows Onarım ve Optimizasyon Paketi',
+                license: 'Lisans aktif (1 cihaz)', official: 'Resmi sürüm', admin: 'Yönetici: aktif',
+                ready: 'Hazır', running: 'Çalışıyor...', done: 'İşlem tamamlandı!',
+                cancelled: 'Kullanıcı tarafından iptal edildi.', missing: 'Betik bulunamadı.',
+                modalTitle: 'Lisansı Etkinleştir', modalDesc: 'Gumroad lisans anahtarınızı girin.',
+                activateBtn: 'Etkinleştir', verifying: 'Doğrulanıyor...', enterKey: 'Anahtar girin.',
+                activated: 'Etkinleştirildi!', updateTitle: 'Güncelleme Mevcut',
+                updateText: 'Yeni sürüm var. Şimdi indirilsin mi?',
+                later: 'Daha Sonra', updateNow: 'Güncelle', copyright: 'Tüm hakları saklıdır © 2026 WinFix® Studio.',
+                nav: { sys_repair: 'Sistem', network: 'Ağ', audio: 'Ses', printer: 'Yazıcı', win_update: 'Güncelleme', gaming: 'Oyun', drivers: 'Sürücü', security: 'Güvenlik', essential_apps: 'Programlar', suites: 'Paketler' },
+                titles: { sys_repair: 'Sistem Onarımı', network: 'Ağ Araçları', audio: 'Ses Onarımı', printer: 'Yazıcı Araçları', win_update: 'Windows Update', gaming: 'Oyun Optimizasyonu', drivers: 'Sürücüler', security: 'Güvenlik', essential_apps: 'Temel Programlar', suites: 'Otomatik Paketler' }
+            }
         };
 
         let currentLang = localStorage.getItem('winfix_lang') || 'ar';
@@ -409,64 +634,18 @@
                 document.getElementById('activationModal').style.display = 'flex';
             });
 
-            ipcRenderer.on('UPDATE_STATUS', (event, payload) => {
-                const loc = LOCALES[currentLang] || LOCALES.ar;
-                const pill = document.getElementById('updateCheckPillText');
-                if (payload?.state === 'checking') {
-                    pill.textContent = loc.checkingUpdate;
-                } else if (payload?.state === 'latest') {
-                    pill.textContent = loc.latestVersion;
-                    setTimeout(() => { pill.textContent = loc.checkUpdates; }, 3500);
-                } else {
-                    pill.textContent = loc.checkUpdates;
-                }
-            });
-
             ipcRenderer.on('UPDATE_AVAILABLE_PROMPT', (event, version) => {
-                const loc = LOCALES[currentLang] || LOCALES.ar;
-                resetUpdateModalButtons();
-                document.getElementById('updateTitle').innerText = `${loc.updateTitle} (v${version})`;
-                document.getElementById('updateText').innerText = loc.updateText;
-                document.getElementById('updateProgressText').innerText = '';
+                document.getElementById('updateTitle').innerText = `${LOCALES[currentLang].updateTitle} (v${version})`;
                 document.getElementById('updateModal').style.display = 'flex';
-            });
-
-            ipcRenderer.on('UPDATE_PROGRESS', (event, payload) => {
-                const loc = LOCALES[currentLang] || LOCALES.ar;
-                const pct = payload?.percent ?? 0;
-                document.getElementById('updateProgressText').innerText = `${loc.downloadingUpdate} ${pct}%`;
-            });
-
-            ipcRenderer.on('UPDATE_ERROR', (event, msg) => {
-                const btn = document.getElementById('confirmUpdateBtn');
-                const loc = LOCALES[currentLang] || LOCALES.ar;
-                btn.disabled = false;
-                document.getElementById('updateCheckPillText').textContent = loc.checkUpdates;
-                document.getElementById('updateProgressText').innerText = msg || 'Update error';
             });
 
             ipcRenderer.on('UPDATE_DOWNLOADED', () => {
-                const loc = LOCALES[currentLang] || LOCALES.ar;
                 const btn = document.getElementById('confirmUpdateBtn');
-                btn.disabled = false;
-                btn.innerText = loc.restartInstall;
+                btn.innerText = 'Restart & Install';
                 btn.onclick = () => ipcRenderer.invoke('RESTART_AND_INSTALL');
                 document.getElementById('cancelUpdateBtn').style.display = 'none';
-                document.getElementById('updateProgressText').innerText = loc.updateReady;
                 document.getElementById('updateModal').style.display = 'flex';
             });
-        }
-
-        function resetUpdateModalButtons() {
-            const loc = LOCALES[currentLang] || LOCALES.ar;
-            const cancelBtn = document.getElementById('cancelUpdateBtn');
-            const confirmBtn = document.getElementById('confirmUpdateBtn');
-            cancelBtn.style.display = 'inline-block';
-            cancelBtn.disabled = false;
-            cancelBtn.textContent = loc.later;
-            confirmBtn.disabled = false;
-            confirmBtn.textContent = loc.updateNow;
-            confirmBtn.onclick = confirmDownloadUpdate;
         }
 
         function setLanguage(lang) {
@@ -481,9 +660,9 @@
             document.getElementById('verBadge').textContent = loc.ver;
             document.getElementById('appSubtitle').textContent = loc.subtitle;
             document.getElementById('licensePillText').textContent = loc.license;
-            document.getElementById('updateCheckPillText').textContent = loc.checkUpdates;
             document.getElementById('officialBadge').textContent = loc.official;
             document.getElementById('adminStatusText').textContent = loc.admin;
+            document.getElementById('statusLabel').textContent = loc.ready;
             document.getElementById('modalTitle').textContent = loc.modalTitle;
             document.getElementById('modalDesc').textContent = loc.modalDesc;
             document.getElementById('activateBtn').textContent = loc.activateBtn;
@@ -501,18 +680,13 @@
             loadCategory(currentCat, document.querySelector(`.nav-item[data-cat="${currentCat}"]`));
         }
 
-        async function checkUpdatesManual() {
-            if (!ipcRenderer) return;
-            await ipcRenderer.invoke('CHECK_FOR_UPDATES_MANUAL');
+        function closeUpdateModal() {
+            document.getElementById('updateModal').style.display = 'none';
         }
 
-        function closeUpdateModal() { document.getElementById('updateModal').style.display = 'none'; }
-
         async function confirmDownloadUpdate() {
-            const loc = LOCALES[currentLang] || LOCALES.ar;
             const btn = document.getElementById('confirmUpdateBtn');
             btn.disabled = true;
-            document.getElementById('updateProgressText').innerText = `${loc.downloadingUpdate} 0%`;
             if (ipcRenderer) await ipcRenderer.invoke('START_UPDATE_DOWNLOAD');
         }
 
@@ -572,9 +746,10 @@
                     { file: "CMD43.bat", icon: "fa-file-circle-xmark", color: "#e11d48", labels: { ar: "حذف الملفات التي لا تعمل والمعطوبة", en: "Delete Broken / Unusable Files", fr: "Supprimer les fichiers défectueux", es: "Eliminar archivos dañados", de: "Defekte Dateien löschen", pt: "Excluir arquivos corrompidos", tr: "Bozuk Dosyaları Sil" } },
                     { file: "CMD44.bat", icon: "fa-folder-minus", color: "#0284c7", labels: { ar: "حذف الملفات الفارغة (0 KB)", en: "Delete Empty Files (0 KB)", fr: "Supprimer les fichiers vides (0 Ko)", es: "Eliminar archivos vacíos (0 KB)", de: "Leere Dateien löschen (0 KB)", pt: "Excluir arquivos vazios (0 KB)", tr: "Boş Dosyaları Sil (0 KB)" } },
                     { file: "CMD45.bat", icon: "fa-crown", color: "#eab308", labels: { ar: "تفعيل خاصية God Mode", en: "Enable Windows God Mode", fr: "Activer le mode Dieu (God Mode)", es: "Activar Modo Dios (God Mode)", de: "God Mode aktivieren", pt: "Ativar God Mode do Windows", tr: "God Mode Özelliğini Etkinleştir" } },
-                    { file: "CMD46.bat", icon: "fa-arrows-rotate", color: "#16a34a", labels: { ar: "تحديث جميع برامج الكمبيوتر (Winget)", en: "Update All Installed Apps (Winget)", fr: "Mettre à jour tous les logiciels (Winget)", es: "Actualizar todos los programas (Winget)", de: "Alle installierten Apps aktualisieren (Winget)", pt: "Atualizar todos os programas (Winget)", tr: "Tüm Kurulu Programları Güncelle (Winget)" } },
+                    { file: "CMD47.bat", icon: "fa-crown", color: "#eab308", labels: { ar: "إعادة التشغيل إلى BIOS (UEFI)", en: "Reboot to UEFI BIOS", fr: "Redémarrer vers le BIOS UEFI", es: "Reiniciar en la BIOS UEFI", de: "In das UEFI-BIOS neu starten", pt: "Reiniciar para a BIOS UEFI", tr: "UEFI BIOS'a Yeniden Başlat" } },
 
 				]
+				
             },
             network: {
                 tools: [
@@ -689,18 +864,55 @@
         }
 
         async function executeScript(fileName) {
-            if (!ipcRenderer) return;
-            try {
-                const res = await ipcRenderer.invoke('RUN_SCRIPT_SILENT', {
-                    fileName,
-                    lang: currentLang,
-                    dnsMode: 'cloudflare'
-                });
-                if (!res?.success && res?.code === 'missing') {
-                    alert(`${LOCALES[currentLang].missing} (${fileName})`);
+            const loc = LOCALES[currentLang] || LOCALES.ar;
+            const statusLabel = document.getElementById('statusLabel');
+            const percentLabel = document.getElementById('percentLabel');
+            const progressFill = document.getElementById('progressFill');
+
+            statusLabel.textContent = loc.running;
+            statusLabel.style.color = '#0369a1';
+            percentLabel.textContent = '';
+            progressFill.className = 'progress-fill indeterminate';
+
+            if (ipcRenderer) {
+                try {
+                    const res = await ipcRenderer.invoke('RUN_SCRIPT_SILENT', { fileName, lang: currentLang });
+                    progressFill.className = 'progress-fill';
+
+                    if (res?.success) {
+                        progressFill.style.width = '100%';
+                        statusLabel.textContent = loc.done;
+                        statusLabel.style.color = '#16a34a';
+                        percentLabel.textContent = '100%';
+                        setTimeout(() => {
+                            progressFill.style.width = '0%';
+                            statusLabel.textContent = loc.ready;
+                            statusLabel.style.color = '#0369a1';
+                            percentLabel.textContent = '';
+                        }, 3500);
+                    } else if (res?.cancelled) {
+                        progressFill.style.width = '0%';
+                        statusLabel.textContent = loc.cancelled;
+                        statusLabel.style.color = '#d97706';
+                    } else {
+                        progressFill.style.width = '0%';
+                        statusLabel.textContent = loc.missing;
+                        statusLabel.style.color = '#dc2626';
+                    }
+                } catch (e) {
+                    progressFill.className = 'progress-fill';
+                    progressFill.style.width = '0%';
+                    statusLabel.textContent = loc.missing;
+                    statusLabel.style.color = '#dc2626';
                 }
-            } catch (e) {
-                alert(`${LOCALES[currentLang].missing} (${fileName})`);
+            } else {
+                setTimeout(() => {
+                    progressFill.className = 'progress-fill';
+                    progressFill.style.width = '100%';
+                    statusLabel.textContent = loc.done;
+                    statusLabel.style.color = '#16a34a';
+                    percentLabel.textContent = '100%';
+                }, 800);
             }
         }
 

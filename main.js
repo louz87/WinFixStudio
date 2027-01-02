@@ -7,13 +7,20 @@ const { spawn } = require('child_process');
 
 const GUMROAD_PRODUCT_ID = "rCB39zmQF-eeriQFhQ73hw==";
 const GUMROAD_ACCESS_TOKEN = "RMFaN32KC2kbUfk7B2K-eu1I2u6zJC3UYgDtdnVHUig";
-const licenseFilePath = path.join(app.getPath('userData'), 'license.json');
+
+let licenseFilePath = null;
+let mainWindow;
+let isCheckingUpdate = false;
 
 autoUpdater.autoDownload = false;
 autoUpdater.autoInstallOnAppQuit = true;
 
-let mainWindow;
-let isCheckingUpdate = false;
+function getLicenseFilePath() {
+  if (!licenseFilePath) {
+    licenseFilePath = path.join(app.getPath('userData'), 'license.json');
+  }
+  return licenseFilePath;
+}
 
 function sendToRenderer(channel, payload) {
   if (mainWindow && !mainWindow.isDestroyed() && mainWindow.webContents) {
@@ -91,8 +98,9 @@ function verifyGumroadLicense(licenseKey) {
 
 function isLocallyActivated() {
   try {
-    if (fs.existsSync(licenseFilePath)) {
-      const data = JSON.parse(fs.readFileSync(licenseFilePath, 'utf8'));
+    const filePath = getLicenseFilePath();
+    if (fs.existsSync(filePath)) {
+      const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
       return Boolean(data && data.activated === true);
     }
   } catch (e) {
@@ -223,7 +231,7 @@ ipcMain.handle('VERIFY_LICENSE_KEY', async (event, licenseKey) => {
   const result = await verifyGumroadLicense(licenseKey);
 
   if (result.valid) {
-    fs.writeFileSync(licenseFilePath, JSON.stringify({
+    fs.writeFileSync(getLicenseFilePath(), JSON.stringify({
       activated: true,
       key: licenseKey,
       email: result.purchase ? result.purchase.email : '',
@@ -254,4 +262,3 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
-```[cite: 8]
